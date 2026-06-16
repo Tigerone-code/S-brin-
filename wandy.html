@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujumbe Wenye Rangi na Maua kwa Kipenzi Changu (Lite)</title>
+    <style>
+        /* Marekebisho Makuu kwa Utendaji */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #444;
+            max-width: 700px;
+            margin: 25px auto;
+            padding: 30px;
+            /* Kuondoa baadhi ya box-shadows nzito ili kupunguza mzigo */
+            border: 2px solid #ffccff;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Kivuli chepesi */
+            
+            background: linear-gradient(135deg, #fce4ec, #fffde7, #e8eaf6);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite alternate;
+            position: relative;
+            overflow-x: hidden; /* Muhimu: Kuzuia scrolling ya pembeni */
+            text-align: center;
+            
+            /* UHAKIKA WA ULIMBUKAI KWENYE VIVINJARI VYOTE */
+            /* Kuongeza safu ya utendaji kwenye vipengele vya uhuishaji */
+            transform: translate3d(0, 0, 0); 
+            will-change: background;
+        }
+
+        /* Uhuishaji wa background ya rangi zinazobadilika */
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Ujumbe wa Mwanzo */
+        #initialMessage {
+            font-size: 1.8em;
+            color: #e91e63;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 150px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease-in-out;
+            will-change: transform, opacity;
+        }
+
+        #initialMessage:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Ujumbe Mkuu */
+        #mainContent {
+            display: none;
+            text-align: left;
+            will-change: transform, opacity;
+        }
+
+        h2 {
+            color: #e91e63;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInDown 1s ease-out;
+            will-change: transform, opacity;
+        }
+
+        /* Aya za Ujumbe */
+        p {
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: slideInFade 1.5s ease-out forwards;
+            animation-delay: var(--delay);
+            font-size: 1.1em;
+            will-change: transform, opacity; /* Kuongeza 'will-change' */
+        }
+        /* Kudumisha Uhuishaji wa Aya */
+        p:nth-child(2) { --delay: 0.5s; animation-name: slideInLeftFade; }
+        p:nth-child(3) { --delay: 1.0s; animation-name: slideInRightFade; }
+        p:nth-child(4) { --delay: 1.5s; animation-name: slideInLeftFade; }
+        p:nth-child(5) { --delay: 2.0s; animation-name: slideInRightFade; }
+        p:nth-child(6) { --delay: 2.5s; animation-name: slideInLeftFade; }
+        p:nth-child(7) { --delay: 3.0s; animation-name: slideInFade; }
+
+
+        strong {
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.2s ease-out;
+            will-change: transform;
+        }
+
+        /* KUPUNGUZA UZITO KWENYE MANENO YA RANGI (name-highlight) */
+        .name-highlight {
+            animation: colorChange 6s infinite alternate;
+            display: inline-block;
+            padding: 2px 5px; /* Kupunguza padding kidogo */
+            border-radius: 4px; /* Kupunguza border radius kidogo */
+            background-color: rgba(255, 105, 180, 0.05); /* Uwazi zaidi */
+            box-shadow: none; /* Muhimu: Kuondoa box-shadow kwenye kila neno */
+            white-space: nowrap;
+            animation-delay: 0.1s;
+        }
+
+        .love-you-text {
+            color: #ff007f;
+            font-size: 1.4em;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(255, 0, 127, 0.7);
+            animation: textGlow 2s infinite alternate;
+            display: inline-block;
+            will-change: text-shadow;
+        }
+
+        /* Uhuishaji wa chembechembe (Imepunguzwa zaidi) */
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 192, 203, 0.4); /* Uwazi zaidi */
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatAndFade 7s infinite linear; /* Muda mfupi, na linear */
+            will-change: transform, opacity; /* Muhimu kwa utendaji */
+        }
+
+        /* Keyframe Animations (Zilibaki vilevile) */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInLeftFade {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRightFade {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes colorChange {
+            0% { color: #ff69b4; }
+            33% { color: #9c27b0; }
+            66% { color: #2196f3; }
+            100% { color: #ff69b4; }
+        }
+        @keyframes floatAndFade {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                left: var(--start-left);
+            }
+            100% {
+                transform: translateY(-800px) rotate(360deg);
+                opacity: 0;
+                left: calc(var(--start-left) + var(--end-offset));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="backgroundMusic" loop>
+        <source src="/storage/emulated/0/Music/DJMusicDisc/Output/Miam.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div id="initialMessage">
+        Sijui nikuite jina gani leo... <br><small style="font-size: 0.6em; color: #777;">(Bofya hapa S@brin@❤️‍🔥 kuendelea)</small>
+    </div>
+
+    <div id="mainContent">
+        <h2>Mpenzi wangu,</h2>
+
+        <p>Sijui nikuite jina gani leo… Labda <strong class="name-highlight">S@brin@❤️‍🔥 </strong> wangu mrembo, au <strong class="name-highlight">My Miamor</strong> wangu wa pekee? Huenda <strong class="name-highlight">Mamasita</strong> wangu mwenye bashasha, au <strong class="name-highlight">Sinyorita</strong> wangu anayenipa furaha isiyo na kikomo. Wewe ni kama <strong class="name-highlight">Kleopatra</strong> – malkia wa uzuri na hekima, au <strong class="name-highlight">Diva</strong> anayeng'aa popote afikapo.</p>
+
+        <p>Wewe ni <strong class="name-highlight">Maua</strong> yaliyochipuka moyoni mwangu, <strong class="name-highlight">Nyota</strong> inayoniongoza gizani. Wewe ni <strong class="name-highlight">Jua</strong> linaloangazia maisha yangu, na <strong class="name-highlight">Mwezi</strong> unaopamba usiku wangu. Wewe ni <strong class="name-highlight">Malaika</strong> niliyemchagua, <strong class="name-highlight">Hazina</strong> isiyopimika.</p>
+
+        <p>Kila nikikuwaza, nabaki najiuliza, ni neno gani hasa linaweza kuelezea kikamilifu <strong class="name-highlight">nafsi</strong> yako nzuri, <strong class="name-highlight">tabasamu</strong> lako lenye kuvutia, <strong class="name-highlight">roho</strong> yako isiyo na mawaa, na <strong class="name-highlight">upendo</strong> wako usio na mipaka?</p>
+
+        <p>Wewe ni <strong class="name-highlight">Mzuri</strong>, <strong class="name-highlight">Mwerevu</strong>, <strong class="name-highlight">Mpole</strong>, <strong class="name-highlight">Mkarimu</strong>, <strong class="name-highlight">Mcheshi</strong>, na <strong class="name-highlight">Mpenda amani</strong>. Wewe ni kila kitu ninachotamani na zaidi. Wewe ni <strong class="name-highlight">Ndoto</strong> iliyotimia.</p>
+
+        <p><span class="love-you-text">Nakupenda sana,</span></p>
+
+        <p class="signature"><strong>Kipenzi</strong> changu.</p>
+    </div>
+
+    <script>
+        const body = document.querySelector('body');
+        const initialMessage = document.getElementById('initialMessage');
+        const mainContent = document.getElementById('mainContent');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const numParticles = 10; // Kupunguza zaidi kutoka 15 kwenda 10
+
+        initialMessage.addEventListener('click', () => {
+            initialMessage.style.display = 'none';
+            mainContent.style.display = 'block';
+            backgroundMusic.play().catch(e => console.log("Music auto-play prevented:", e)); // Kuzuia hitilafu za auto-play
+
+            // Tengeneza chembechembe
+            for (let i = 0; i < numParticles; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const startLeft = Math.random() * 100 + 'vw';
+                const size = Math.random() * 4 + 2 + 'px'; // Ukubwa ndogo zaidi
+                const duration = Math.random() * 4 + 7 + 's';
+                const delay = Math.random() * 4 + 's';
+                const endOffset = (Math.random() - 0.5) * 100 + 'px';
+
+                particle.style.setProperty('--i', i);
+                particle.style.setProperty('--start-left', startLeft);
+                particle.style.setProperty('--end-offset', endOffset);
+                particle.style.width = size;
+                particle.style.height = size;
+                particle.style.animationDuration = duration;
+                particle.style.animationDelay = delay;
+                particle.style.bottom = '-20px';
+                
+                body.appendChild(particle);
+            }
+        });
+    </script>
+
+</body>
+</html>
